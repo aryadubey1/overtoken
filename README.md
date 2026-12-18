@@ -4,7 +4,7 @@ A free tool that shows teams using LLM APIs what they spend, which cheaper model
 
 Built for a take-home assignment. Meterline, the company behind the tool in the brief, is fictional.
 
-**Status:** in progress. So far: the workload format with validation, the list-price calculation, tests and CI. There is no usable form or report yet.
+**Status:** in progress. So far: the workload format with validation, the list-price calculation, sourced prices for 16 models from 6 providers, tests and CI. There is no usable form or report yet.
 
 ## Quick start
 
