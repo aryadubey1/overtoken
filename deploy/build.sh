@@ -21,7 +21,7 @@ mkdir -p "$release"
 cp -r .next/standalone/. "$release/"
 mkdir -p "$release/.next"
 cp -r .next/static "$release/.next/static"
-cp -r public "$release/public"
+if [ -d public ]; then cp -r public "$release/public"; fi
 
 previous="$(readlink "$RELEASES/current" || true)"
 
