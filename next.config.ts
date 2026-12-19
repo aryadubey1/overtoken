@@ -6,6 +6,9 @@ const nextConfig: NextConfig = {
   // The embedded dev database loads its own files, so it must not be bundled.
   serverExternalPackages: ["@electric-sql/pglite"],
   poweredByHeader: false,
+  // Put title and preview tags in <head> for everyone, not only for bots Next.js knows.
+  // Shared reports depend on link previews in whatever app they are pasted into.
+  htmlLimitedBots: /.*/,
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
