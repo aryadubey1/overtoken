@@ -29,6 +29,9 @@ export const workloadLineSchema = z.object({
   repeatedPrefixShare: share,
   /** Share of requests that can wait up to 24 hours (0 to 1). */
   batchableShare: share,
+  /** Already done today, so the report must not count it as a new saving. */
+  alreadyCaching: z.boolean().default(false),
+  alreadyBatching: z.boolean().default(false),
 });
 
 export const workloadSchema = z.array(workloadLineSchema).min(1).max(20);

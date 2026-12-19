@@ -10,6 +10,8 @@ const validLine = {
   quality: "good-enough",
   repeatedPrefixShare: 0.6,
   batchableShare: 0,
+  alreadyCaching: false,
+  alreadyBatching: false,
 };
 
 describe("workload validation", () => {

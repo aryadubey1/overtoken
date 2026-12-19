@@ -12,14 +12,37 @@ export interface ModelRates extends TokenPrice {
 export interface Model {
   id: string;
   name: string;
-  provider: string;
+  provider: Provider;
   size: ModelSize;
   rates: ModelRates;
   /** Rates for the whole request once its input passes `aboveInputTokens`. */
   longContext?: { aboveInputTokens: number; rates: ModelRates };
   /** 0.5 means half price. `null` means the provider lists no batch discount. */
   batchDiscount: number | null;
+  /** Largest prompt the model accepts, in tokens. */
+  contextWindow: number;
 }
+
+export type Provider = "OpenAI" | "Anthropic" | "Google" | "Mistral" | "DeepSeek" | "Groq";
+
+export interface CachePolicy {
+  /** True when the provider caches repeated prefixes without any code change. */
+  automatic: boolean;
+  /** Shorter prefixes are never cached. */
+  minTokens: number;
+  /** How long an unused entry lives. Every hit restarts the clock. */
+  lifetimeMinutes: number;
+}
+
+/** Sources and the two assumed values are in PRICING_SOURCES.md, "Caching rules". */
+export const CACHE_POLICIES: Record<Provider, CachePolicy> = {
+  OpenAI: { automatic: true, minTokens: 1_024, lifetimeMinutes: 30 },
+  Anthropic: { automatic: false, minTokens: 512, lifetimeMinutes: 5 },
+  Google: { automatic: true, minTokens: 4_096, lifetimeMinutes: 5 },
+  Mistral: { automatic: false, minTokens: 64, lifetimeMinutes: 5 },
+  DeepSeek: { automatic: true, minTokens: 1_024, lifetimeMinutes: 60 },
+  Groq: { automatic: true, minTokens: 1_024, lifetimeMinutes: 120 },
+};
 
 function rates(
   input: number,
@@ -45,64 +68,76 @@ export const MODELS: readonly Model[] = [
     rates: rates(8, 40, 0.4, 10),
     longContext: { aboveInputTokens: 272_000, rates: rates(16, 60, 0.8, 20) },
     batchDiscount: 0.5,
+    contextWindow: 1_000_000,
   },
   {
     id: "gpt-6.1-terra", name: "GPT-6.1 Terra", provider: "OpenAI", size: "mid",
     rates: rates(1, 5, 0.05, 1.25),
     longContext: { aboveInputTokens: 272_000, rates: rates(2, 7.5, 0.1, 2.5) },
     batchDiscount: 0.5,
+    contextWindow: 1_000_000,
   },
   {
     id: "gpt-6-luna", name: "GPT-6 Luna", provider: "OpenAI", size: "small",
     rates: rates(0.1, 0.5, 0.01, 0.125),
     longContext: { aboveInputTokens: 272_000, rates: rates(0.2, 0.75, 0.02, 0.25) },
     batchDiscount: 0.5,
+    contextWindow: 1_000_000,
   },
   {
     id: "claude-fable-5-2", name: "Claude Fable 5.2", provider: "Anthropic", size: "flagship",
     rates: rates(8, 40, 0.2, 10),
     batchDiscount: 0.5,
+    contextWindow: 1_000_000,
   },
   {
     id: "claude-sonnet-5-5", name: "Claude Sonnet 5.5", provider: "Anthropic", size: "mid",
     rates: rates(2, 10, 0.1, 2.5),
     batchDiscount: 0.5,
+    contextWindow: 1_000_000,
   },
   {
     id: "claude-haiku-5-5", name: "Claude Haiku 5.5", provider: "Anthropic", size: "small",
     rates: rates(0.1, 0.5, 0.01, 0.125),
     longContext: { aboveInputTokens: 100_000, rates: rates(0.5, 2.5, 0.05, 0.625) },
     batchDiscount: 0.5,
+    contextWindow: 1_000_000,
   },
   {
     id: "gemini-4-carbon", name: "Gemini 4 Carbon", provider: "Google", size: "flagship",
     rates: rates(4, 20, 0.2, null),
     batchDiscount: 0.5,
+    contextWindow: 1_000_000,
   },
   {
     id: "gemini-4-hydrogen", name: "Gemini 4 Hydrogen", provider: "Google", size: "mid",
     rates: rates(1.5, 7.5, 0.075, null),
     batchDiscount: 0.5,
+    contextWindow: 1_000_000,
   },
   {
     id: "gemini-3.5-flash-lite", name: "Gemini 3.5 Flash-Lite", provider: "Google", size: "small",
     rates: rates(0.3, 2.5, 0.03, null),
     batchDiscount: 0.5,
+    contextWindow: 1_000_000,
   },
   {
     id: "mistral-large-4-0", name: "Mistral Large 4", provider: "Mistral", size: "flagship",
     rates: rates(0.7, 2.1, 0.07, null),
     batchDiscount: 0.5,
+    contextWindow: 1_000_000,
   },
   {
     id: "mistral-small-4-0", name: "Mistral Small 4", provider: "Mistral", size: "mid",
-    rates: rates(0.15, 0.6, null, null),
+    rates: rates(0.15, 0.6, 0.015, null),
     batchDiscount: 0.5,
+    contextWindow: 256_000,
   },
   {
     id: "ministral-3-3b", name: "Ministral 3 (3B)", provider: "Mistral", size: "small",
-    rates: rates(0.1, 0.1, null, null),
+    rates: rates(0.1, 0.1, 0.01, null),
     batchDiscount: 0.5,
+    contextWindow: 256_000,
   },
   {
     id: "deepseek-v4-pro", name: "DeepSeek V4 Pro", provider: "DeepSeek", size: "flagship",
@@ -113,6 +148,7 @@ export const MODELS: readonly Model[] = [
       null,
     ),
     batchDiscount: null,
+    contextWindow: 1_000_000,
   },
   {
     id: "deepseek-flash", name: "DeepSeek V4.1 Flash", provider: "DeepSeek", size: "small",
@@ -123,16 +159,19 @@ export const MODELS: readonly Model[] = [
       null,
     ),
     batchDiscount: null,
+    contextWindow: 1_000_000,
   },
   {
     id: "openai/gpt-oss-120b", name: "GPT OSS 120B on Groq", provider: "Groq", size: "flagship",
     rates: rates(0.33, 0.71, 0.165, null),
     batchDiscount: 0.5,
+    contextWindow: 131_072,
   },
   {
     id: "openai/gpt-oss-20b", name: "GPT OSS 20B on Groq", provider: "Groq", size: "small",
     rates: rates(0.17, 0.36, 0.085, null),
     batchDiscount: 0.5,
+    contextWindow: 131_072,
   },
 ];
 
