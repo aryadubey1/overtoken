@@ -1,4 +1,5 @@
 import { randomBytes } from "node:crypto";
+import { io } from "next/cache";
 import { cache } from "react";
 import { analyseWorkload, type Report } from "@/lib/engine";
 import type { Workload } from "@/lib/workload";
@@ -34,4 +35,8 @@ export async function findReport(db: Db, id: string): Promise<SavedReport | null
 }
 
 /** One lookup per request, shared by the page and its metadata. */
-export const loadReport = cache(async (id: string) => findReport(await getDb(), id));
+export const loadReport = cache(async (id: string) => {
+  // Tells Next.js this belongs to request time: the database client reads the clock.
+  await io();
+  return findReport(await getDb(), id);
+});
