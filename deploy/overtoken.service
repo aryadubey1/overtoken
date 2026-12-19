@@ -1,0 +1,15 @@
+[Unit]
+Description=overtoken.aryadubey.tech (Next.js)
+After=network.target postgresql.service
+
+[Service]
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/var/www/overtoken-releases/current
+EnvironmentFile=/var/www/overtoken-shared/.env
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
