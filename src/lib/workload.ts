@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { findModel } from "./pricing";
 
 export const TASK_TYPES = [
   "chat",
@@ -19,7 +20,7 @@ const share = z.number().min(0).max(1);
  * reaches the cost engine without passing these checks.
  */
 export const workloadLineSchema = z.object({
-  modelId: z.string().min(1),
+  modelId: z.string().refine((id) => findModel(id) !== undefined, "Pick a model from the list"),
   requestsPerMonth: z.number().int().min(1).max(10_000_000_000),
   inputTokens: z.number().int().min(1).max(10_000_000),
   outputTokens: z.number().int().min(0).max(1_000_000),

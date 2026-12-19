@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { workloadLineSchema, workloadSchema } from "./workload";
 
 const validLine = {
-  modelId: "example-model",
+  modelId: "gpt-6-luna",
   requestsPerMonth: 40_000,
   inputTokens: 3_000,
   outputTokens: 400,
@@ -31,6 +31,11 @@ describe("workload validation", () => {
 
   it("rejects a task type we do not price", () => {
     const result = workloadLineSchema.safeParse({ ...validLine, taskType: "image" });
+    expect(result.success).toBe(false);
+  });
+
+  it("rejects a model we have no price for", () => {
+    const result = workloadLineSchema.safeParse({ ...validLine, modelId: "gpt-99" });
     expect(result.success).toBe(false);
   });
 
