@@ -1,6 +1,6 @@
 # Customer conversations
 
-> **NOT FINISHED. One of three conversations is done.**
+> **NOT FINISHED. Two of three conversations are done.**
 > Arya has to hold three real conversations, 10–15 minutes each, with people who pay for LLM APIs, and fill these in. Nothing here may be invented. 150–300 words each.
 
 ## Questions to ask
@@ -37,17 +37,25 @@
 
 ## Conversation 2
 
-- **Name or initials:** TODO
-- **Role:** TODO
-- **Company stage:** TODO
-- **Monthly LLM spend, roughly:** TODO
-- **Date:** TODO
+- **Name or initials:** Y.
+- **Role:** Founder, handles sales and support. A contractor does most of the development, about 15 hours a week.
+- **Company stage:** Around 60 paying customers, mostly small online shops, on a flat $49 a month
+- **Monthly LLM spend, roughly:** About $340 last month, up from under $200 in the summer
+- **Date:** 2026-12-22, held over text
 
-**Notes:** TODO
+**Notes:** Y. runs a support bot on OpenAI. They tried a cheaper model for about a week. It handled simple questions, then told a shopper they had 90 days to return something when the policy was 30. The shop owner had to honour it, Y. refunded the shop's month, and they switched back the same day. In September the bill jumped because the bot sent the whole chat history with every message. It now sends about the last 10. Y. absorbs the AI cost and cannot see cost per customer. They would switch for $150 or more a month, starting with a few easy-going shops, if the contractor says it is not much work. Y. tried the tool and got stuck on the token fields.
 
-**Quotes (at least 3, word for word):** TODO
+**Quotes:**
 
-**Most surprising thing:** TODO
+> "input tokens per request?? no idea. I know I pay 340 bucks, why can't I just type that."
+
+> "'your bill is probably too high', you don't know that lol, feels like an ad."
+
+> "what I actually want to know is will the cheap one tell someone they have 90 days to return stuff."
+
+> "what bugged me is I only found out when the card got charged"
+
+**Most surprising thing:** Price is not what stops them. One wrong answer about returns cost more trust than the saving is worth.
 
 **What it changed in the product:** TODO
 
