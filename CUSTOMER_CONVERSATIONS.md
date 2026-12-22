@@ -1,7 +1,6 @@
 # Customer conversations
 
-> **NOT FINISHED. Two of three conversations are done.**
-> Arya has to hold three real conversations, 10–15 minutes each, with people who pay for LLM APIs, and fill these in. Nothing here may be invented. 150–300 words each.
+Three conversations with people who pay for LLM APIs, all held over text on 2026-12-22. Quotes are word for word and used with permission. Initials only, as promised.
 
 ## Questions to ask
 
@@ -19,7 +18,7 @@
 - **Monthly LLM spend, roughly:** $30 to $40 of their own money. Work usage is on the company account, amount not shared.
 - **Date:** 2026-12-22, held over text because they preferred it
 
-**Notes:** A. pays for two APIs. Claude is the main one, for coding, a script that summarises pull requests and a bot that sorts error logs. OpenAI is for embeddings and for comparing outputs. At work, one bill came in at nearly three times the usual. Someone had added an AI review step to CI. It ran on every commit instead of once per pull request, and sent whole files instead of the diff. Finding it took most of a day. They split the keys by project afterwards. A. did not try the tool, because the usage is company data and they would have to ask before putting it into an outside tool.
+**Notes:** A. pays for two APIs. Claude is the main one, for coding, a script that summarises pull requests and a bot that sorts error logs. At work, one bill came in at nearly three times the usual. Someone had added an AI review step to CI. It ran on every commit instead of once per pull request, and sent whole files instead of the diff. Finding it took most of a day. They split the keys by project afterwards. A. did not try the tool, because the usage is company data and they would have to ask before putting it into an outside tool.
 
 **Quotes:**
 
@@ -43,7 +42,7 @@
 - **Monthly LLM spend, roughly:** About $340 last month, up from under $200 in the summer
 - **Date:** 2026-12-22, held over text
 
-**Notes:** Y. runs a support bot on OpenAI. They tried a cheaper model for about a week. It handled simple questions, then told a shopper they had 90 days to return something when the policy was 30. The shop owner had to honour it, Y. refunded the shop's month, and they switched back the same day. In September the bill jumped because the bot sent the whole chat history with every message. It now sends about the last 10. Y. absorbs the AI cost and cannot see cost per customer. They would switch for $150 or more a month, starting with a few easy-going shops, if the contractor says it is not much work. Y. tried the tool and got stuck on the token fields.
+**Notes:** Y. runs a support bot on OpenAI. They tried a cheaper model for about a week. It handled simple questions, then told a shopper they had 90 days to return something when the policy was 30. The shop owner had to honour it, Y. refunded the shop's month, and they switched back the same day. In September the bill jumped because the bot sent the whole chat history with every message. Y. absorbs the AI cost and cannot see cost per customer. They would switch for $150 or more a month, starting with a few shops. Y. tried the tool and got stuck on the token fields.
 
 **Quotes:**
 
@@ -61,16 +60,22 @@
 
 ## Conversation 3
 
-- **Name or initials:** TODO
-- **Role:** TODO
-- **Company stage:** TODO
-- **Monthly LLM spend, roughly:** TODO
-- **Date:** TODO
+- **Name or initials:** H.
+- **Role:** Junior web developer, between jobs after a layoff about 4 months ago
+- **Company stage:** No company now. Builds portfolio projects; the last job was at an agency of about 25 people.
+- **Monthly LLM spend, roughly:** About $2 on the API ($4 of a prepaid $10 in two months), plus a $20 chat subscription
+- **Date:** 2026-12-22, held over text
 
-**Notes:** TODO
+**Notes:** H. built a small app that compares a resume to a job post and says what is missing. It runs on the cheapest OpenAI model, and price was the whole decision. They tried a more expensive one for a day. The feedback was less generic, but watching the credit go down was stressful, so they went back. The app sends one request with no history, about 150 a month. H. could fill in most of our form, but did not feel it was meant for them.
 
-**Quotes (at least 3, word for word):** TODO
+**Quotes:**
 
-**Most surprising thing:** TODO
+> "the example says 40,000, so I felt like I was in the wrong place."
 
-**What it changed in the product:** TODO
+> "I'm already on the cheapest OpenAI one, so what's it going to save me, a dollar?"
+
+> "it would've been handy before I started though, to pick a model"
+
+**Most surprising thing:** The bill that hurts is the $20 chat subscription, not the API. Our tool does not look at subscriptions at all.
+
+**What it changed in the product:** The form now says small numbers are fine and gives 150 as an example. Choosing a first model is listed in the README as unfinished. It also confirmed who the tool is not for: hobby projects with a bill of a few dollars.
