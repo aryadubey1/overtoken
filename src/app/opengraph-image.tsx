@@ -21,7 +21,7 @@ export default function Image() {
       >
         <span style={{ fontSize: 40, fontWeight: 700 }}>Overtoken</span>
         <span style={{ fontSize: 96, fontWeight: 700, lineHeight: 1.1 }}>
-          Your LLM bill is probably too high. Check it.
+          See if your LLM bill is too high.
         </span>
         <span style={{ fontSize: 34 }}>Free. No login. Every price has a source.</span>
       </div>

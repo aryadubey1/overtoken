@@ -2,7 +2,7 @@
 
 ## Hero
 
-**Headline:** Your LLM bill is probably too high. Check it.
+**Headline:** See if your LLM bill is too high.
 
 **Subheadline:** Tell us what you run. We compare 16 current models, caching and batch prices, and show what you could save. Every price has a source.
 

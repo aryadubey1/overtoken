@@ -37,7 +37,7 @@ export default function Home() {
     <>
       <section className="pt-6 pb-8 sm:pt-10">
         <h1 className="max-w-3xl text-4xl font-bold tracking-tight text-balance sm:text-6xl">
-          Your LLM bill is probably too high. Check it.
+          See if your LLM bill is too high.
         </h1>
         <p className="mt-4 max-w-2xl text-lg sm:text-xl">
           Tell us what you run. We compare 16 current models, caching and batch prices, and show

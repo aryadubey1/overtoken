@@ -3,6 +3,7 @@ import type { LineReport, Report } from "@/lib/engine";
 import { number, percent, usd } from "@/lib/format";
 import { QUALITY_LABELS, TASK_LABELS, TIER_LABELS } from "@/lib/labels";
 import { findModel } from "@/lib/pricing";
+import { topChange } from "@/lib/top-change";
 import { wasteCheck } from "@/lib/waste";
 import { SavingsChart } from "./savings-chart";
 
@@ -18,6 +19,7 @@ export function ReportView({ report }: { report: Report }) {
           <SavingsChart report={report} />
         </div>
         <WasteCheck report={report} />
+        <SafeTest report={report} />
         <section className="mt-12">
           <h2 className="text-2xl font-bold">Line by line</h2>
           {report.lines.map((line, index) => (
@@ -32,6 +34,7 @@ export function ReportView({ report }: { report: Report }) {
 
 function Headline({ report }: { report: Report }) {
   const { currentMonthly, optimisedMonthly, monthlySaving, annualSaving, verdict } = report;
+  const top = verdict === "small" ? null : topChange(report);
   return (
     <header>
       {verdict === "small" ? (
@@ -58,6 +61,12 @@ function Headline({ report }: { report: Report }) {
         <Figure label="You could pay" value={`${usd(optimisedMonthly)} a month`} />
         <Figure label="Off your bill" value={percent(monthlySaving / currentMonthly)} />
       </dl>
+      {top && (
+        <p className="mt-6 max-w-prose bg-bar px-4 py-3 text-lg">
+          <strong>Start with one change.</strong> {top.action}. That is{" "}
+          <strong>{usd(top.monthlySaving)} a month</strong> of the saving.
+        </p>
+      )}
       <p className="mt-4">
         Every price has an official source and the date we checked it.{" "}
         <Link href="/methodology" className="underline underline-offset-4">
@@ -74,6 +83,32 @@ function Figure({ label, value }: { label: string; value: string }) {
       <dt className="text-soft">{label}</dt>
       <dd className="text-2xl font-bold">{value}</dd>
     </div>
+  );
+}
+
+/** Only shown when we suggest another model, because that is when answers can change. */
+function SafeTest({ report }: { report: Report }) {
+  const switches = report.lines.some(
+    ({ line, modelId, routeTo }) => modelId !== line.modelId || routeTo !== null,
+  );
+  if (!switches) return null;
+  return (
+    <section className="mt-12">
+      <h2 className="text-2xl font-bold">Before you switch a model</h2>
+      <p className="mt-2 max-w-prose">
+        Public scores cannot tell you if a model will get your refund policy wrong. Test that
+        yourself:
+      </p>
+      <ol className="mt-3 max-w-prose list-decimal space-y-1.5 pl-5">
+        <li>
+          Write down the 20 questions where a wrong answer costs you most, such as returns, prices
+          and promises.
+        </li>
+        <li>Ask the new model each one several times, with your real instructions.</li>
+        <li>Keep those questions on your current model if it gets even one wrong.</li>
+        <li>Start with a few customers, and keep the old model ready to switch back.</li>
+      </ol>
+    </section>
   );
 }
 

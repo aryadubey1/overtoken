@@ -1,3 +1,4 @@
+import { lineFromBill } from "./estimate";
 import type { IntakeField, IntakeLine } from "./intake";
 import { MODELS } from "./pricing";
 import {
@@ -61,6 +62,23 @@ export function draftFromLine(line: WorkloadLine, id: string): Draft {
 
 export function draftFromIntake({ line, inferred, note }: IntakeLine, id: string): Draft {
   return { ...draftFromLine(line, id), inferred, note };
+}
+
+/** Fills in the sizes for someone who only knows what they pay. Null when the bill is unusable. */
+export function draftFromBill(draft: Draft, bill: string): Draft | null {
+  const line = lineFromBill(draft, toNumber(bill.replace("$", "")));
+  if (!line) return null;
+  return {
+    ...draftFromLine(line, draft.id),
+    inferred: [
+      "requestsPerMonth",
+      "inputTokens",
+      "outputTokens",
+      "repeatedPrefixShare",
+      "batchableShare",
+    ],
+    note: "We started from your bill and guessed the size of a typical request for this task. Your real numbers will differ, so check them against your provider's usage page.",
+  };
 }
 
 /** People paste "40,000" and "40 000", so separators are fine. Anything else is not a number. */

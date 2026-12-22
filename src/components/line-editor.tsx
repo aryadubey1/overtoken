@@ -1,7 +1,7 @@
 "use client";
 
-import type { ReactNode } from "react";
-import type { Draft, DraftErrors } from "@/lib/draft";
+import { useState, type ReactNode } from "react";
+import { draftFromBill, type Draft, type DraftErrors } from "@/lib/draft";
 import type { IntakeField } from "@/lib/intake";
 import { QUALITY_LABELS, SIZE_LABELS, TASK_LABELS } from "@/lib/labels";
 import { CACHE_POLICIES, findModel, MODELS, type Provider } from "@/lib/pricing";
@@ -112,7 +112,9 @@ export function LineEditor({ draft, position, errors, onChange, onRemove }: Line
           {select("quality", QUALITY_LABELS)}
         </Field>
 
-        {numberField("requestsPerMonth", "Requests per month", "For example 40,000")}
+        <BillEstimate draft={draft} onChange={onChange} />
+
+        {numberField("requestsPerMonth", "Requests per month", "Small is fine: 150 or 40,000")}
         {numberField(
           "inputTokens",
           "Input tokens per request",
@@ -153,6 +155,57 @@ export function LineEditor({ draft, position, errors, onChange, onRemove }: Line
         </fieldset>
       </div>
     </fieldset>
+  );
+}
+
+/** Most people know what they pay, not how many tokens they send. */
+function BillEstimate({ draft, onChange }: Pick<LineEditorProps, "draft" | "onChange">) {
+  const [bill, setBill] = useState("");
+  const [failed, setFailed] = useState(false);
+  const id = `${draft.id}-bill`;
+
+  function estimate() {
+    const filled = draftFromBill(draft, bill);
+    setFailed(filled === null);
+    if (filled) onChange(filled);
+  }
+
+  return (
+    <div className="bg-bar px-3 py-3 sm:col-span-2 lg:col-span-3">
+      <label htmlFor={id} className="font-semibold">
+        Only know your bill? Enter what this costs a month, in US dollars
+      </label>
+      <div className="mt-2 flex flex-wrap gap-3">
+        <input
+          id={id}
+          className="field max-w-40 font-mono"
+          inputMode="decimal"
+          autoComplete="off"
+          placeholder="340"
+          value={bill}
+          onChange={(event) => setBill(event.target.value)}
+          onKeyDown={(event) => {
+            if (event.key !== "Enter") return;
+            event.preventDefault();
+            estimate();
+          }}
+          aria-invalid={failed}
+          aria-describedby={failed ? `${id}-error` : `${id}-hint`}
+        />
+        <button type="button" className="button" onClick={estimate}>
+          Guess the rest for me
+        </button>
+      </div>
+      {failed ? (
+        <p id={`${id}-error`} role="alert" className="mt-1 text-sm font-semibold text-alert">
+          Enter an amount above zero, for example 340.
+        </p>
+      ) : (
+        <p id={`${id}-hint`} className="mt-1 text-sm">
+          Pick the model and task first. We fill in the fields below, and you can change them.
+        </p>
+      )}
+    </div>
   );
 }
 
