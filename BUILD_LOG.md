@@ -35,4 +35,5 @@ The brief leaves some things open. These are the choices made:
 - **Token counts stay the same** when switching models.
 - **A month has 30 days** when a description gives a daily number.
 - **"A hard daily spend cap"** is counted per UTC day, for all visitors together.
+- **Starting from a bill:** the size of a typical request per task is our own rough guess, with no public source. The form marks each value as a guess. The numbers are in `src/lib/estimate.ts`.
 - **Small savings** means under $50 a month or under 5% of the bill.

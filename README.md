@@ -69,6 +69,7 @@ To run it elsewhere: set the variables above, run `npm run build`, copy `.next/s
 - **Price alerts:** we store the sign-up, but nothing sends the alert yet.
 - **Plain-English box:** built and tested with made-up answers. It has not been run against a live model, so it is switched off on the live site until there is a key.
 - **Email:** built, but needs a Resend key. Until then the site tells visitors to copy the link.
+- **Choosing a first model:** the tool starts from the model you use today. Someone who has not started yet gets less from it.
 - **Bonus features:** none were built.
 
 ## More

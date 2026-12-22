@@ -57,7 +57,7 @@
 
 **Most surprising thing:** Price is not what stops them. One wrong answer about returns cost more trust than the saving is worth.
 
-**What it changed in the product:** TODO
+**What it changed in the product:** Visitors can now type their monthly bill and we guess the rest. The headline no longer claims the bill is too high. The report starts with one change to make, and has a short list for testing risky questions before switching.
 
 ## Conversation 3
 
