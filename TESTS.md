@@ -9,11 +9,12 @@ npm test
 
 Run one file: `npx vitest run src/lib/engine.test.ts`
 
-No database, network or API key is needed. Server tests use an embedded Postgres, and the LLM is replaced by a stand-in. There are 95 tests in 8 files, because some run once per model. GitHub Actions runs them on every push to `main`.
+No database, network or API key is needed. Server tests use an embedded Postgres, and the LLM is replaced by a stand-in. There are 98 tests in 9 files, because some run once per model. GitHub Actions runs them on every push to `main`.
 
 | File | What it covers |
 |---|---|
 | `src/lib/engine.test.ts` | **Cost engine, 18 tests.** List price, caching with write fees and expiry, batch, routing, which models may be suggested, small savings reported honestly. Double-counting is covered by "never double-counts: levers add up to exactly the gap between the two bills", "counts caching on the new model, not on the one being replaced", and "gives a request the cache price or the batch price, never both". |
+| `src/lib/waste.test.ts` | The waste examples on the report: half the calls, half the input, several lines, and a model that has left the list |
 | `src/lib/intake.test.ts` | **LLM answers.** Valid answers pass. Broken JSON, unknown models, impossible numbers and too many lines are refused. A value that is not in the visitor's text is marked as a guess even if the LLM says it was stated. The prompt in `PROMPTS.md` matches the code. |
 | `src/server/server.test.ts` | Rate limits, the daily spend cap (parallel calls, next day, timeout), LLM failures and cut-off answers, saved reports, and that a public report never contains the email or company |
 | `src/lib/workload.test.ts` | Validation of a workload line |

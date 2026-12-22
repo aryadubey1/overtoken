@@ -142,7 +142,7 @@ function costOnModels(
 }
 
 /** What the team already does today. Automatic caching counts as already done. */
-function currentTreatment(line: WorkloadLine, model: Model): Treatment {
+export function currentTreatment(line: WorkloadLine, model: Model): Treatment {
   return {
     caching: line.alreadyCaching || CACHE_POLICIES[model.provider].automatic,
     batch: line.alreadyBatching,

@@ -3,6 +3,7 @@ import type { LineReport, Report } from "@/lib/engine";
 import { number, percent, usd } from "@/lib/format";
 import { QUALITY_LABELS, TASK_LABELS, TIER_LABELS } from "@/lib/labels";
 import { findModel } from "@/lib/pricing";
+import { wasteCheck } from "@/lib/waste";
 import { SavingsChart } from "./savings-chart";
 
 const modelName = (id: string) => findModel(id)?.name ?? id;
@@ -16,6 +17,7 @@ export function ReportView({ report }: { report: Report }) {
         <div className="mt-10">
           <SavingsChart report={report} />
         </div>
+        <WasteCheck report={report} />
         <section className="mt-12">
           <h2 className="text-2xl font-bold">Line by line</h2>
           {report.lines.map((line, index) => (
@@ -56,6 +58,12 @@ function Headline({ report }: { report: Report }) {
         <Figure label="You could pay" value={`${usd(optimisedMonthly)} a month`} />
         <Figure label="Off your bill" value={percent(monthlySaving / currentMonthly)} />
       </dl>
+      <p className="mt-4">
+        Every price has an official source and the date we checked it.{" "}
+        <Link href="/methodology" className="underline underline-offset-4">
+          See the prices
+        </Link>
+      </p>
     </header>
   );
 }
@@ -66,6 +74,48 @@ function Figure({ label, value }: { label: string; value: string }) {
       <dt className="text-soft">{label}</dt>
       <dd className="text-2xl font-bold">{value}</dd>
     </div>
+  );
+}
+
+/** A cheaper model does not fix a bug that sends every request twice, so we ask about it here. */
+function WasteCheck({ report }: { report: Report }) {
+  const { halfTheCalls, halfTheInput } = wasteCheck(report);
+  const questions = [
+    {
+      question: "Does each job call the model only once?",
+      detail:
+        "Look for retries without a limit, and for steps that run on every commit instead of once per pull request.",
+      result: `Half the calls would cost ${usd(halfTheCalls)} less a month.`,
+    },
+    {
+      question: "Do you send only what the model needs?",
+      detail: "Look for whole files where the changed lines would do, and for old chat history.",
+      result: `Half the input would cost ${usd(halfTheInput)} less a month.`,
+    },
+    {
+      question: "Can you see which project spends what?",
+      detail:
+        "With one shared API key you only see one total. A key per project shows where a jump comes from.",
+      result: null,
+    },
+  ];
+  return (
+    <section className="mt-12">
+      <h2 className="text-2xl font-bold">Check for waste first</h2>
+      <p className="mt-2 max-w-prose">
+        We cannot see waste in the numbers you entered, and a cheaper model will not fix it. The
+        amounts below are examples at your current prices. They are not part of your savings.
+      </p>
+      <ul className="mt-4">
+        {questions.map(({ question, detail, result }) => (
+          <li key={question} className="px-3 py-3 odd:bg-bar">
+            <p className="font-semibold">{question}</p>
+            <p className="max-w-prose">{detail}</p>
+            {result && <p className="mt-1 font-semibold text-save">{result}</p>}
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 

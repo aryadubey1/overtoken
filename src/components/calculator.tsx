@@ -107,6 +107,10 @@ export function Calculator({ intakeEnabled }: { intakeEnabled: boolean }) {
             Load an example
           </button>
         </div>
+        <p className="mb-4 max-w-prose">
+          Rough or made-up numbers are fine. You do not need an account, an API key or your
+          company&apos;s name.
+        </p>
         <p role="status" className="mb-4 bg-bar px-3 py-2 font-semibold empty:hidden">
           {status}
         </p>
