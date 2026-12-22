@@ -1,6 +1,6 @@
 # Customer conversations
 
-> **NOT DONE YET. No conversation has taken place, so there is nothing below but empty templates.**
+> **NOT FINISHED. One of three conversations is done.**
 > Arya has to hold three real conversations, 10–15 minutes each, with people who pay for LLM APIs, and fill these in. Nothing here may be invented. 150–300 words each.
 
 ## Questions to ask
@@ -13,19 +13,27 @@
 
 ## Conversation 1
 
-- **Name or initials:** TODO
-- **Role:** TODO
-- **Company stage:** TODO
-- **Monthly LLM spend, roughly:** TODO
-- **Date:** TODO
+- **Name or initials:** A.
+- **Role:** Senior software engineer, mostly backend. Owns billing and integrations services.
+- **Company stage:** About 200 people, around 45 of them in engineering
+- **Monthly LLM spend, roughly:** $30 to $40 of their own money. Work usage is on the company account, amount not shared.
+- **Date:** 2026-12-22, held over text because they preferred it
 
-**Notes:** TODO
+**Notes:** A. pays for two APIs. Claude is the main one, for coding, a script that summarises pull requests and a bot that sorts error logs. OpenAI is for embeddings and for comparing outputs. At work, one bill came in at nearly three times the usual. Someone had added an AI review step to CI. It ran on every commit instead of once per pull request, and sent whole files instead of the diff. Finding it took most of a day. They split the keys by project afterwards. A. did not try the tool, because the usage is company data and they would have to ask before putting it into an outside tool.
 
-**Quotes (at least 3, word for word):** TODO
+**Quotes:**
 
-**Most surprising thing:** TODO
+> "nobody really tracks who's using what until the bill looks weird."
 
-**What it changed in the product:** TODO
+> "everything ran through one shared API key, so all we could see was one big number."
+
+> "The API was working perfectly, and I was paying for every 'failure'."
+
+> "I'd want to see where the prices come from, and whether it catches waste like our CI mess, because switching models wouldn't have fixed that one."
+
+**Most surprising thing:** Neither of their bad bills came from the wrong model. Both came from calls that should not have happened.
+
+**What it changed in the product:** The report now has a "Check for waste first" section, a link to the price sources next to the headline, and the form says that rough or made-up numbers are fine.
 
 ## Conversation 2
 
